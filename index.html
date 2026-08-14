@@ -10,12 +10,66 @@
 <body>
 
 <div id="sidebar">
-    <h2>🔥 IGNIS-EU NRT</h2>
+    <div class="sidebar-header">
+        <h2>🔥 IGNIS-EU NRT</h2>
+        <button id="btn-sobre" class="btn-info" title="Sobre o IGNIS-EU">ℹ️ Sobre</button>
+    </div>
     <p class="subtitle">Sistema de Monitorização e Simulação Operacional</p>
     <div id="cards-container">A carregar ocorrências...</div>
 </div>
 
 <div id="map"></div>
+
+<!-- MODAL INFORMATIVO "SOBRE O IGNIS-EU" -->
+<div id="modal-sobre" class="modal-ignis">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    
+    <h2>🔥 IGNIS-EU — Monitorização e Simulação de Incêndios NRT</h2>
+    <p class="subtitle-modal">Plataforma Integrada de Suporte à Decisão em Tempo Quase-Real</p>
+    
+    <hr class="divider">
+
+    <h3>📍 Sobre a Plataforma</h3>
+    <p>
+      O <strong>IGNIS-EU</strong> é um protótipo operacional Web-GIS desenvolvido para automatizar a ingestão de dados de deteção remota satelitar, a caracterização fisiográfica do terreno, a estimação do stresse hídrico da vegetação e a modelação espacial da propagação de incêndios florestais em Portugal Continental.
+    </p>
+
+    <h3>🛠️ Arquitectura e Dados Empregados</h3>
+    <ul>
+      <li><strong>Focos Activos (NRT):</strong> Deteções térmicas VIIRS (NOAA-20, NOAA-21, Suomi-NPP) via NASA FIRMS WFS.</li>
+      <li><strong>Fisiografia & Topografia:</strong> Modelo Digital de Elevação Copernicus DEM (30m) via Microsoft Planetary Computer STAC.</li>
+      <li><strong>Combustível & Humidade:</strong> Imagens Sentinel-2 L2A (NDVI / NDMI) reclassificadas segundo os Modelos de Anderson (13 classes).</li>
+      <li><strong>Meteorologia 2D:</strong> Interpolação espacial por RBF de velocidade/direção do vento e humidade relativa via API Open-Meteo.</li>
+      <li><strong>Simulação de Propagação:</strong> Motor físico simplificado baseado no Modelo de Rothermel com horizonte temporal a 3h e 6h.</li>
+    </ul>
+
+    <h3>🎨 Legenda das Camadas e Indicadores de Risco</h3>
+    <div class="legenda-grid">
+      <div class="legenda-item border-critico">
+        <span class="badge-modal critico">CRÍTICO (P95 ≥ 70)</span>
+        <p>Ação Imediata. Elevada taxa de expansão e exposição de edifícios/vias.</p>
+      </div>
+      <div class="legenda-item border-elevado">
+        <span class="badge-modal elevado">ELEVADO (P95 ≥ 50)</span>
+        <p>Acompanhamento Rigoroso. Condições favoráveis à propagação rápida.</p>
+      </div>
+      <div class="legenda-item border-moderado">
+        <span class="badge-modal moderado">MODERADO / MÍNIMO</span>
+        <p>Vigilância Ativa. Risco reduzido de expansão descontrolada.</p>
+      </div>
+    </div>
+
+    <blockquote class="note">
+      ⚠️ <strong>Aviso de Demonstração:</strong> Este sistema constitui um demonstrador tecnológico (TRL 6/7) desenvolvido para avaliação e validação de algoritmos de simulação espacial. Os alertas emitidos têm carácter informativo de suporte técnico.
+    </blockquote>
+
+    <div class="modal-footer">
+      <span>Sistema de Referência Espacial: PT-TM06 / ETRS89 (EPSG:3763)</span>
+      <span>Versão: 1.0.0 (NRT Build)</span>
+    </div>
+  </div>
+</div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="main.js"></script>
